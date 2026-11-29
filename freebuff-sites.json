@@ -1,0 +1,9 @@
+{
+  "entrypoint": "index.js",
+  "compatibilityDate": "2025-08-01",
+  "modules": [
+    { "name": "index.js", "type": "esm", "path": "freebuff-sites-worker/index.js" }
+  ],
+  "assetsDirectory": "dist",
+  "spa": true
+}

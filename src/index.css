@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-canvas: #f6f5f2;
+  --color-surface: #ffffff;
+  --color-ink: #171a1e;
+  --color-ink-soft: #454b54;
+  --color-muted: #757c85;
+  --color-line: #e7e3db;
+  --color-line-strong: #d7d2c8;
+  --color-brand: #d9480f;
+  --color-brand-dark: #b93c0b;
+  --color-brand-soft: #fbece3;
+  --color-positive: #157f3d;
+  --color-positive-soft: #e9f5ed;
+  --color-negative: #b3253a;
+  --color-negative-soft: #fbeaec;
+  --color-sidebar: #14161a;
+  --color-sidebar-soft: #1e2127;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    margin: 0;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d8d3ca;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-line rounded-2xl;
+  }
+
+  .input-base {
+    @apply w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm text-ink
+      placeholder:text-muted/70 transition
+      focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/10;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+  }
+
+  .table-row-hover {
+    @apply transition-colors hover:bg-canvas/70;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.22s ease-out both;
+}
+.animate-fade-in {
+  animation: fade-in 0.18s ease-out both;
+}
+.animate-toast {
+  animation: toast-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-pop {
+  animation: pop 0.28s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-toast,
+  .animate-pop {
+    animation: none;
+  }
+}
